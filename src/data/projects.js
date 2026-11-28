@@ -303,6 +303,83 @@ export const PROJECTS = [
   // repoUrl: "https://github.com/...",
 },
 
+  {
+    // ── Identity ──────────────────────────────────────────────
+    slug: "pick-and-sort",
+    title: "Pick & Sort: Vision-Assisted Recycling Robot",
+    org: "MECH 4346 – Mechatronics (UTEP) · Team of 5",
+    hidden: false,
+
+    // ── Homepage card ─────────────────────────────────────────
+    blurb: "A camera-guided rover that finds and collects trash, paired with a computer-vision station that sorts each item into plastic, metal, paper or general waste.",
+    highlights: [
+      "All 26 bottles, cans and paper balls sorted correctly",
+      "Rover delivered 8 of 10 items in its best run",
+      "YOLO classifier trained on 1,038 of our own photos",
+      "Unsure items fail safe to general waste",
+    ],
+    card: {
+      image: "projects/pick-and-sort-hero.jpg",
+      tags: ["Computer Vision", "ESP32", "YOLO", "ROS 2"],
+    },
+
+    // ── Detail page ───────────────────────────────────────────
+    heroImage: "projects/pick-and-sort-hero.jpg",
+    timeframe: "Fall 2026",
+    role: "Team Lead · Software & Integration",
+    tools: [
+      "ESP32", "XIAO ESP32S3 Sense", "Arduino Uno", "Python", "YOLO11n-cls",
+      "OpenCV", "PyTorch", "ROS 2 Jazzy", "Gazebo", "Fusion 360", "goBILDA", "FDM 3D Printing",
+    ],
+    overview:
+      "Recycling only works when waste is sorted correctly, and that step is usually left to people. Pick & Sort automates both halves of the job: a rover patrols an area, spots trash with an onboard camera, sweeps it into a hopper and brings it back, and a sorting station identifies each item with a trained image classifier. I led the team and built all of the software and the integration between the rover, the station and the simulation.",
+
+    cards: [
+      {
+        title: "Find",
+        body: "The rover's XIAO camera learns the floor color and treats anything standing on it as trash. It only reports where an item is, never what it is.",
+      },
+      {
+        title: "Sort",
+        body: "A laptop runs a YOLO11n classifier that identifies each item as plastic, metal or paper and sorts it into the matching bin.",
+      },
+      {
+        title: "Fail Safe",
+        body: "If the model isn't confident enough, the item goes to general waste instead of risking a wrong recycling bin.",
+      },
+    ],
+
+    sections: [
+      {
+        heading: "How the Rover Works",
+        body: "An ESP32 runs the rover: wheel encoders with a PI speed loop, a distance sensor, and a state machine that goes patrol, approach, collect, return, dock and dump. A funnel and topple bar guide items into a spinning brush that pulls them into a one-item hopper, and an IR beam confirms the catch. A Wi-Fi page on a phone shows the live camera and has a joystick for taking manual control at any time.",
+      },
+      {
+        heading: "How the Station Works",
+        body: "We trained the classifier on our own photos of the demo items, taken on the station's orange background under fixed lighting, rather than on a public dataset. The confidence threshold was set by testing random objects that weren't in training. Splitting the work into two separate vision jobs keeps each one simple: the rover only finds items, and the station only identifies them.",
+      },
+      {
+        heading: "Simulation",
+        body: "Before the hardware was ready, I built ROS 2 / Gazebo simulations using the real CAD meshes. The full-loop simulation cleared 25 of 25 test arenas with no missed docks, and the rover firmware passed 229 simulated missions before it ran on the real robot.",
+      },
+      {
+        heading: "Results & Lessons",
+        body: "In its best run in the enclosed arena, the rover collected and delivered 8 of 10 objects, 5 of them on the first try, in about 12 minutes. Across three station trials, all 26 demo items were sorted correctly: 9 water bottles, 7 soda cans and 10 paper balls. The weak spot was unknown objects: 2 of 4 went to general waste, but 2 still got a recycling label, so next steps are an explicit \"other\" class and sorting into physical bins on a moving belt.",
+      },
+    ],
+
+    gallery: [
+      { src: "projects/pick-and-sort-arena.jpg", alt: "Rover in the test arena with a paper ball in its hopper" },
+      { src: "projects/pick-and-sort-front.jpg", alt: "Front intake: topple bar, brush and find camera" },
+      { src: "projects/pick-and-sort-top.jpg", alt: "Top view of the ESP32, motor drivers and wiring" },
+      { src: "projects/pick-and-sort-showcase.jpg", alt: "Presenting the rover at the AME Symposium" },
+      { src: "projects/pick-and-sort-rovercam.jpg", alt: "Team selfie through the rover's find camera (overlay added)" },
+    ],
+
+    videoUrl: "https://youtu.be/I90yT5_AQfU",
+    posterUrl: "reports/Pick_and_Sort_Poster.pdf",
+  },
+
   // Add New Projects above here
 ];
 
@@ -393,6 +470,7 @@ export const PROJECTS = [
 
 // Controls display order on the homepage. Add a new slug here when you add a project.
 export const PROJECT_ORDER = [
+  "pick-and-sort",
   "university-rover-challenge",
   "kinova-gen3-controllers",
   "sun-tracker",

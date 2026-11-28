@@ -74,8 +74,18 @@ export default function ProjectDetail() {
                   {project.tools.map((t) => <span key={t} className="pcs-tool-chip">{t}</span>)}
                 </div>
               )}
-              {(project.reportUrl || project.repoUrl) && (
+              {(project.reportUrl || project.repoUrl || project.videoUrl || project.posterUrl) && (
                 <div className="pcs-hero-actions">
+                  {project.videoUrl && (
+                    <a href={project.videoUrl} target="_blank" rel="noopener" className="btn-resume">
+                      Watch Video <span className="arrow">↗</span>
+                    </a>
+                  )}
+                  {project.posterUrl && (
+                    <a href={project.posterUrl} target="_blank" rel="noopener" className="btn-resume">
+                      View Poster <span className="arrow">↗</span>
+                    </a>
+                  )}
                   {project.reportUrl && (
                     <a href={project.reportUrl} target="_blank" rel="noopener" className="btn-resume">
                       View Report <span className="arrow">↗</span>
