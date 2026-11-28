@@ -242,48 +242,6 @@ export const PROJECTS = [
 
 
   {
-    slug: "peppers-ghost",           // URL: /projects/your-project-slug
-    title: "Peppers Ghost Using Unreal Engine",
-    org: "Personal Project",
-    hidden: true,                         // true = hides from homepage
-    noDetail: true,
-    thumb: "icon",                        // icon label (robot, sun, buckle, etc.)
-    blurb: "Designed and built a self-contained Pepper's Ghost illusion integrating motion capture animation with a synchronized practical lighting effect.",
-    highlights: ["Produced character animation in Unreal Engine 5 using motion capture data", "Built Arduino PWM lamp controller timed to animation playback, producing an erratic flicker at the moment of contact", "Designed tabletop enclosure around glass angle, screen brightness, and scene contrast for a clean reflection"],
-    // --- Homepage card ---
-    card: {
-      image: "projects/your-image.jpg",  // place image in public/projects/
-      description: "2–3 sentence description shown on the card.",
-      tags: ["Tool 1", "Tool 2", "Tool 3"],
-    },
-
-    // --- Detail page ---
-    heroImage: "projects/your-image.jpg",
-    timeframe: "Fall 2025",
-    role: "Your Role",
-    tools: ["Tool 1", "Tool 2", "Tool 3"],
-    overview: "Longer paragraph describing the project for the detail page.",
-
-    cards: [
-      { title: "Card Title 1", body: "Short paragraph." },
-      { title: "Card Title 2", body: "Short paragraph." },
-      { title: "Card Title 3", body: "Short paragraph." },
-    ],
-
-    sections: [
-      { heading: "Section Heading", body: "Longer body text for this section." },
-      { heading: "Section Heading", body: "Longer body text for this section." },
-    ],
-
-    gallery: [
-      { src: "projects/your-image.jpg", alt: "Description of image" },
-    ],
-
-    // reportUrl: "reports/your-report.pdf",  // uncomment if you have a PDF
-    // repoUrl: "https://github.com/...",     // uncomment if you have a repo link
-  },
-
-  {
   // ── Identity ──────────────────────────────────────────────
   slug: "university-rover-challenge",
   title: "University Rover Challenge",
@@ -439,7 +397,6 @@ export const PROJECT_ORDER = [
   "kinova-gen3-controllers",
   "sun-tracker",
   "filament-recycler",
-  "peppers-ghost",
 ];
 
 
