@@ -5,7 +5,7 @@ export const QUICK_PROJECTS = [
     hidden : false,
     org: "Design Fundamentals - UTEP",
     description:
-      "Programed and validated CNC toolpaths for Wood Block using CAM software.",
+      "Programmed and validated CNC toolpaths for a wood block using CAM software.",
     tags: ["CNC", "CAM", "Manufacturing"],
   },
   {

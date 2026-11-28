@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getProject, getPrevNext, PROJECTS } from "../data/projects";
+import { getProject, getPrevNext } from "../data/projects";
 
 function Section({ title, children }) {
   return (
@@ -20,14 +20,13 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const project = getProject(slug);
   const { prev, next } = getPrevNext(slug);
-  const index = PROJECTS.findIndex((p) => p.slug === slug);
 
   useEffect(() => {
     if (project) document.title = `${project.title} · Ignacio Duarte`;
     window.scrollTo(0, 0);
   }, [slug, project]);
 
-  if (!project) {
+  if (!project || project.hidden || project.noDetail) {
     return (
       <div className="container" style={{ padding: "120px 0" }}>
         <h1 style={{ fontFamily: "var(--font-display)", color: "var(--brass)" }}>No project found.</h1>
@@ -98,7 +97,6 @@ export default function ProjectDetail() {
                   className="pcs-hero-img"
                 />
               ) : null}
-              <div className="pcs-plate-cap">Fig. {String(index + 1).padStart(2, "0")}</div>
             </div>
           </div>
         </div>

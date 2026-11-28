@@ -213,14 +213,14 @@ export const PROJECTS = [
       {
         title: "Key outcome",
         body:
-          "Implement filament recycling program to the University of El Paso Makerspace for use by the general student body ",
+          "Implement filament recycling program to the UTEP Makerspace for use by the general student body ",
       },
     ],
     sections: [
       {
         heading: "Problem",
         body:
-          "The challenge was turning real used PLA into consistent material while keeping the system stable and repeatable. Control and thermal behavior were key constraints. While maintaining filament within proper dimesions for use.",
+          "The challenge was turning real used PLA into consistent material while keeping the system stable and repeatable. Control and thermal behavior were key constraints. While maintaining filament within proper dimensions for use.",
       },
       {
         heading: "Approach",
@@ -245,11 +245,11 @@ export const PROJECTS = [
     slug: "peppers-ghost",           // URL: /projects/your-project-slug
     title: "Peppers Ghost Using Unreal Engine",
     org: "Personal Project",
-    hidden: false,                        // true = hides from homepage
+    hidden: true,                         // true = hides from homepage
     noDetail: true,
     thumb: "icon",                        // icon label (robot, sun, buckle, etc.)
     blurb: "Designed and built a self-contained Pepper's Ghost illusion integrating motion capture animation with a synchronized practical lighting effect.",
-    highlights: ["Produced character animation in Unreal Engine 5 using motion capture data", " Built Arduino PWM lamp controller timed to animation playback, producing an erratic flicker at the moment of contact", "tabletop enclosure around glass angle, screen brightness, and scene contrast for a clean reflection"],
+    highlights: ["Produced character animation in Unreal Engine 5 using motion capture data", "Built Arduino PWM lamp controller timed to animation playback, producing an erratic flicker at the moment of contact", "Designed tabletop enclosure around glass angle, screen brightness, and scene contrast for a clean reflection"],
     // --- Homepage card ---
     card: {
       image: "projects/your-image.jpg",  // place image in public/projects/
@@ -286,7 +286,7 @@ export const PROJECTS = [
   {
   // ── Identity ──────────────────────────────────────────────
   slug: "university-rover-challenge",
-  title: "University Rover Challenge ",
+  title: "University Rover Challenge",
   org: "UTEP Capstone Projects",
   hidden: false,
 
@@ -309,7 +309,7 @@ export const PROJECTS = [
   timeframe: "Jan 2026 – Present",
   role: "Project Manager",
 
-  tools: ["Fusion 360", "FDM 3D Printing", "MS Teanpms", "Project Management"],
+  tools: ["Fusion 360", "FDM 3D Printing", "MS Teams", "Project Management"],
 
   overview:
     "For UTEP's Capstone URC entry, I manage cross-disciplinary sub-teams and contribute directly to mechanical design and fabrication. The centerpiece of my technical work is a modular robotic arm with a tool-free attachment interface, supported by FDM-printed structural components iterated for strength, weight, and dimensional accuracy.",
@@ -344,6 +344,15 @@ export const PROJECTS = [
   // reportUrl: "reports/rover-report.pdf",
   // repoUrl: "https://github.com/...",
 },
+
+  // Add New Projects above here
+];
+
+/*
+  PROJECT TEMPLATE — copy everything between the dashed lines into the
+  PROJECTS array above (just above "Add New Projects above here"),
+  then add its slug to PROJECT_ORDER below.
+
   // ─────────────────────────────────────────────────────────────
   // PROJECT TEMPLATE  —  copy this block, fill in, delete comments
   // ─────────────────────────────────────────────────────────────
@@ -422,18 +431,14 @@ export const PROJECTS = [
     // reportUrl: "reports/your-report.pdf", // uncomment if you have a PDF report
     // repoUrl: "https://github.com/...",    // uncomment if you have a public repo
   },
-
-  // Add New Projects above here
-];
+*/
 
 // Controls display order on the homepage. Add a new slug here when you add a project.
 export const PROJECT_ORDER = [
   "university-rover-challenge",
   "kinova-gen3-controllers",
   "sun-tracker",
-  "portfolio-website",
   "filament-recycler",
-  "baja-buckle",
   "peppers-ghost",
 ];
 
@@ -451,15 +456,21 @@ export function getProjectIndex(slug) {
  * - Wrap-around: from first -> prev = last, from last -> next = first
  * If you prefer NO wrap-around, tell me and I'll switch it back.
  */
+// Projects that should appear in prev/next navigation:
+// listed in PROJECT_ORDER, not hidden, and have a detail page.
+function getNavProjects() {
+  return PROJECT_ORDER
+    .map((slug) => PROJECTS.find((p) => p.slug === slug))
+    .filter((p) => p && !p.hidden && !p.noDetail);
+}
+
 export function getPrevNext(slug) {
-  const idx = getProjectIndex(slug);
+  const list = getNavProjects();
+  const idx = list.findIndex((p) => p.slug === slug);
   if (idx === -1) return { prev: null, next: null };
 
-  const prevIndex = (idx - 1 + PROJECTS.length) % PROJECTS.length;
-  const nextIndex = (idx + 1) % PROJECTS.length;
-
   return {
-    prev: PROJECTS[prevIndex],
-    next: PROJECTS[nextIndex],
+    prev: list[(idx - 1 + list.length) % list.length],
+    next: list[(idx + 1) % list.length],
   };
 }
