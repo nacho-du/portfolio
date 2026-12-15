@@ -16,8 +16,8 @@ export default function Hero({ onJump }) {
             </h1>
             <p className="subtitle">Building systems. Engineering wonder.</p>
             <p className="lede">
-              I'm a Mechanical Engineer with a BS from UTEP (December 2026), now pursuing my
-              MS in Mechanical Engineering. I love hands-on engineering, prototyping, and building
+              I'm a Mechanical Engineer, pursuing my MS in Mechanical Engineering at the
+              University of Texas at El Paso. I love hands-on engineering, prototyping, and building
               systems that don't just function, they astonish.
             </p>
 
