@@ -245,62 +245,65 @@ export const PROJECTS = [
   // ── Identity ──────────────────────────────────────────────
   slug: "university-rover-challenge",
   title: "University Rover Challenge",
-  org: "UTEP Capstone Projects",
+  org: "ORION Robotics · UTEP",
   hidden: false,
 
   // ── Homepage card ─────────────────────────────────────────
-  blurb: "Leading mechanical design and project coordination for a Capstone Mars rover built for the University Rover Challenge, managing sub-teams and fabricating a modular robotic arm.",
+  blurb: "Leading a 91-member student team building a Mars rover for the University Rover Challenge 2027, after a year of R&D designing the team's first custom robotic arm.",
 
   highlights: [
-    "Designed arm manipulator with modular attachment system",
-    "Led FDM 3D printing fabrication for structural components",
-    "Coordinated sub-teams on timelines and deliverables",
+    "Lead a 91-member multidisciplinary team",
+    "Ran a record-breaking recruiting drive",
+    "Review all design decisions as PM",
+    "Designed a fully custom modular robotic arm (2025–26)",
   ],
 
   card: {
     image: "projects/URC_team.jpg",
-    tags: ["Robotics", "Project Management", "Fusion 360", "FDM Printing"],
+    tags: ["Robotics", "Project Management", "SolidWorks", "Fusion 360"],
   },
 
   // ── Detail page ───────────────────────────────────────────
   heroImage: "projects/URC_team.jpg",
   timeframe: "Jan 2026 – Present",
-  role: "Project Manager",
+  role: "Team Captain & Project Manager",
 
-  tools: ["Fusion 360", "FDM 3D Printing", "MS Teams", "Project Management"],
+  tools: ["SolidWorks", "Fusion 360", "FDM 3D Printing", "Project Management", "LaTeX", "MS Teams"],
 
   overview:
-    "For UTEP's Capstone URC entry, I manage cross-disciplinary sub-teams and contribute directly to mechanical design and fabrication. The centerpiece of my technical work is a modular robotic arm with a tool-free attachment interface, supported by FDM-printed structural components iterated for strength, weight, and dimensional accuracy.",
+    "The University Rover Challenge is an international competition run by the Mars Society, where student teams build a rover for four missions: astrobiology, delivery, equipment servicing and autonomy. I joined ORION Robotics during a research and development year, designing the team's first custom robotic arm, and now lead the team as captain and project manager for URC 2027.",
 
   cards: [
     {
-      title: "Goal & Context",
-      body: "Design a competition-ready Mars rover meeting URC requirements, coordinating mechanical, electrical, and software teams under Capstone constraints and deadlines.",
+      title: "The Competition",
+      body: "Rovers must stay under 50 kg and a $26k budget. Teams pass two design reviews to make the top-36 cut and compete at the Mars Desert Research Station in Utah.",
     },
     {
-      title: "Modular Arm System",
-      body: "Engineered a robotic arm with a quick-detach interface that allows tool-free chassis separation, prioritizing structural integrity under load and fast field reconfiguration.",
+      title: "Leading ORION",
+      body: "I run a 91-member team split into subteams. I review every design choice, give feedback, and make the final call on key decisions, and I handle the schedule, budget and purchasing.",
     },
     {
-      title: "Fabrication Approach",
-      body: "Led FDM 3D printing of structural components, iterating on material selection, infill density, and print orientation to meet load, weight, and dimensional requirements.",
+      title: "The Rover",
+      body: "A 4-wheel swerve drive that turns in place and a multi-joint robotic arm, built to handle all four missions in the Utah desert.",
     },
   ],
 
   sections: [
     {
-      heading: "Project Management",
-      body: "As Project Manager, I coordinate sub-team leads across mechanical, electrical, and software disciplines, tracking deliverables and aligning design decisions with Capstone requirements and competition deadlines. I run regular syncs via MS Teams to surface blockers early and keep parallel workstreams on schedule.",
+      heading: "Team Leadership",
+      body: "As captain and PM, I organize the team into subteams, run all-hands meetings and track progress through regular reports. I review the subteams' design work, give feedback, and have the final say on many technical decisions. This fall I led a recruiting drive that brought in one of the largest groups of new members our department has seen, growing ORION to 91 students across multiple disciplines.",
     },
     {
-      heading: "Design & Fabrication",
-      body: "Beyond coordination, I contribute directly to mechanical design in Fusion 360 and own the FDM fabrication pipeline. The modular arm attachment system was a core design challenge — the interface needed to withstand operational loads while remaining simple enough for quick swaps during competition. Fabrication decisions, including material choice, infill, and orientation, were driven by a balance of strength, weight, and print reliability.",
+      heading: "Rover Hardware",
+      body: "I selected the motors for the entire rover, from the wheels and steering to the robotic arm. Each choice balanced torque against weight and cost, so the rover stays within the competition's 50 kg mass limit and $26k budget.",
+    },
+    {
+      heading: "Previous Role: Arm Designer (2025–26)",
+      body: "During the R&D year, I designed a fully custom robotic arm in SolidWorks and Fusion 360 with a modular, tool-free attachment interface, so end effectors can be swapped quickly in the field. I fabricated its structural parts with FDM 3D printing, iterating material, infill and print orientation for strength and weight.",
     },
   ],
 
   // gallery: [],
-  // reportUrl: "reports/rover-report.pdf",
-  // repoUrl: "https://github.com/...",
 },
 
   {

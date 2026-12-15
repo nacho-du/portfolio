@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 const RESUME = `${import.meta.env.BASE_URL}Ignacio_Duarte_Resume.pdf`;
 const LINKEDIN = "https://linkedin.com/in/ignacioduartef";
-const EMAIL = "nachoduartefranco@gmail.com";
+const EMAIL = "ignacioduartef@gmail.com";
 
 export default function Footer({ onJump }) {
   const location = useLocation();

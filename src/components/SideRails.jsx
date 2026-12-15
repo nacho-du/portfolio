@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const email = "nachoduartefranco@gmail.com";
+const email = "ignacioduartef@gmail.com";
 const linkedin = "https://linkedin.com/in/ignacioduartef";
 const github = "https://github.com/nacho-du";
 

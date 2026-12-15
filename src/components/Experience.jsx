@@ -21,9 +21,10 @@ const experience = [
     image: `${import.meta.env.BASE_URL}experience/eslc.JPG`,
     tags: ["Leadership", "Operations", "Project Coordination"],
     bullets: [
-      "Coordinated logistics and operations for events supporting 5,000+ engineering students.",
+      "Supported the professional and academic development of 5,000+ engineering students.",
+      "Secured and allocated $100,000 in funding across 50 engineering student organizations.",
+      "Leveraged corporate relationships to bring career opportunities to engineering students.",
       "Managed officer rosters, communications, and internal documentation.",
-      "Facilitated funding and operational support for nearly 50 student organizations.",
     ],
   },
   {
